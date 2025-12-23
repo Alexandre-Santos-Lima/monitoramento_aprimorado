@@ -1,0 +1,125 @@
+version: '3.8'
+
+services:
+  # Redis para filas e cache
+  redis:
+    image: redis:7-alpine
+    container_name: scraper-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - scraper-network
+
+  # API Principal
+  api:
+    build: .
+    container_name: scraper-api
+    ports:
+      - "3000:3000"
+      - "9090:9090"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - BROWSER_POOL_MIN=2
+      - BROWSER_POOL_MAX=10
+      - WORKER_CONCURRENCY=5
+      - CACHE_ENABLED=true
+      - CACHE_TTL=300
+      - ENABLE_METRICS=true
+      - METRICS_PORT=9090
+      - LOG_LEVEL=info
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./config:/app/config
+      - ./logs:/app/logs
+    restart: unless-stopped
+    networks:
+      - scraper-network
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 4G
+
+  # Worker para processar jobs
+  worker:
+    build: .
+    container_name: scraper-worker
+    command: npm run worker
+    environment:
+      - NODE_ENV=production
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - BROWSER_POOL_MIN=3
+      - BROWSER_POOL_MAX=15
+      - WORKER_CONCURRENCY=10
+      - LOG_LEVEL=info
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./config:/app/config
+      - ./logs:/app/logs
+    restart: unless-stopped
+    networks:
+      - scraper-network
+    deploy:
+      resources:
+        limits:
+          cpus: '4'
+          memory: 8G
+      replicas: 2  # 2 workers para alta carga
+
+  # Opcional: Prometheus para métricas
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: scraper-prometheus
+    ports:
+      - "9091:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus-data:/prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+    networks:
+      - scraper-network
+    profiles:
+      - monitoring
+
+  # Opcional: Grafana para visualização
+  grafana:
+    image: grafana/grafana:latest
+    container_name: scraper-grafana
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - grafana-data:/var/lib/grafana
+    networks:
+      - scraper-network
+    profiles:
+      - monitoring
+
+networks:
+  scraper-network:
+    driver: bridge
+
+volumes:
+  redis-data:
+  prometheus-data:
+  grafana-data:

@@ -1,0 +1,112 @@
+{
+  "mercadolivre": {
+    "name": "Mercado Livre",
+    "enabled": true,
+    "cookieFile": "mercadolivre.json",
+    "selectors": {
+      "title": [
+        "h1.ui-pdp-title",
+        ".ui-pdp-title",
+        ".ui-search-item__title"
+      ],
+      "price": [
+        "meta[itemprop='price']",
+        ".andes-money-amount__fraction",
+        ".price-tag-fraction"
+      ],
+      "availability": [
+        ".ui-pdp-buybox__quantity__available",
+        ".ui-pdp-stock-information"
+      ]
+    },
+    "waitFor": "h1.ui-pdp-title",
+    "timeout": 45000,
+    "retries": 3
+  },
+  "shopee": {
+    "name": "Shopee",
+    "enabled": true,
+    "cookieFile": "shopee.json",
+    "selectors": {
+      "title": [
+        "div[class*='product-name']",
+        "span[class*='product-title']"
+      ],
+      "price": [
+        "div[class*='product-price']",
+        "div[class*='price-current']"
+      ],
+      "availability": [
+        "div[class*='stock-']"
+      ]
+    },
+    "waitFor": "div[class*='product-name']",
+    "timeout": 45000,
+    "retries": 3
+  },
+  "shein": {
+    "name": "Shein",
+    "enabled": true,
+    "cookieFile": "shein.json",
+    "selectors": {
+      "title": [
+        "h1.product-intro__head-name",
+        ".goods-title"
+      ],
+      "price": [
+        ".product-intro__head-mainprice",
+        ".goods-price"
+      ],
+      "availability": [
+        ".product-intro__head-stock"
+      ]
+    },
+    "waitFor": "h1.product-intro__head-name",
+    "timeout": 45000,
+    "retries": 3
+  },
+  "amazon": {
+    "name": "Amazon",
+    "enabled": true,
+    "cookieFile": "amazon.json",
+    "selectors": {
+      "title": [
+        "#productTitle",
+        "h1.product-title"
+      ],
+      "price": [
+        ".a-price-whole",
+        "#priceblock_ourprice",
+        "#priceblock_dealprice"
+      ],
+      "availability": [
+        "#availability span",
+        ".a-declarative[data-action='availability']"
+      ]
+    },
+    "waitFor": "#productTitle",
+    "timeout": 45000,
+    "retries": 3
+  },
+  "aliexpress": {
+    "name": "AliExpress",
+    "enabled": true,
+    "cookieFile": "aliexpress.json",
+    "selectors": {
+      "title": [
+        "h1.product-title-text",
+        ".product-name"
+      ],
+      "price": [
+        ".product-price-value",
+        ".uniform-banner-box-price"
+      ],
+      "availability": [
+        ".product-quantity-tip"
+      ]
+    },
+    "waitFor": "h1.product-title-text",
+    "timeout": 45000,
+    "retries": 3
+  }
+}

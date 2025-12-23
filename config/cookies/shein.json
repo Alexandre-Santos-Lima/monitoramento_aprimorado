@@ -1,0 +1,53 @@
+[
+    {
+        "domain": "br.shein.com",
+        "expirationDate": 1769094172.57075,
+        "hostOnly": true,
+        "httpOnly": true,
+        "name": "AT",
+        "path": "/",
+        "sameSite": null,
+        "secure": true,
+        "session": false,
+        "storeId": null,
+        "value": "MDEwMDE.eyJiIjo3LCJnIjoxNzY2NTAyMTcyLCJyIjoiMEVtQ1h3IiwidCI6MiwibSI6NjA4NDExMzEyNSwibCI6MTc2NjUwMjE3Mn0.c71209db15383b8d.1a098d5d42210fd06717c401c692e17371a950e0b8c9fe536fa5272123a2f284"
+    },
+    {
+        "domain": "br.shein.com",
+        "expirationDate": 1769094172.570665,
+        "hostOnly": true,
+        "httpOnly": false,
+        "name": "memberId",
+        "path": "/",
+        "sameSite": null,
+        "secure": true,
+        "session": false,
+        "storeId": null,
+        "value": "6084113125"
+    },
+    {
+        "domain": ".shein.com",
+        "hostOnly": false,
+        "httpOnly": true,
+        "name": "_cfuvid",
+        "path": "/",
+        "sameSite": "no_restriction",
+        "secure": true,
+        "session": true,
+        "storeId": null,
+        "value": "7NryWY_NvEqIjNnj9iqH0nbzwaApS.ouBdvyD2qbTgs-1766502160124-0.0.1.1-604800000"
+    },
+    {
+        "domain": "br.shein.com",
+        "expirationDate": 1769094171.940005,
+        "hostOnly": true,
+        "httpOnly": true,
+        "name": "sessionID_shein",
+        "path": "/",
+        "sameSite": null,
+        "secure": true,
+        "session": false,
+        "storeId": null,
+        "value": "s%3AIn0xcljgIQSYOqHWdVnOByR1CH8F2ejd.F%2Bx47TrLJUAiB9Wg5AOMSSF5Vhlr5vnYrv0m7YPUd3E"
+    }
+]
